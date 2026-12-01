@@ -52,3 +52,21 @@ def test_cli_mul(monkeypatch, capsys):
 def test_cli_mul_rejects_a_non_number(monkeypatch, capsys):
     assert run_cli(monkeypatch, "mul", "4", "x") == 2
     assert "'x'" in capsys.readouterr().err
+
+
+def test_cli_div(monkeypatch, capsys):
+    assert run_cli(monkeypatch, "div", "10", "4") == 0
+    assert capsys.readouterr().out == "2.5\n"
+
+
+def test_cli_div_whole_result(monkeypatch, capsys):
+    assert run_cli(monkeypatch, "div", "10", "2") == 0
+    assert capsys.readouterr().out == "5\n"
+
+
+@pytest.mark.parametrize("zero", ["0", "0.0", "-0"])
+def test_cli_div_by_zero(monkeypatch, capsys, zero):
+    assert run_cli(monkeypatch, "div", "1", zero) == 2
+    out = capsys.readouterr()
+    assert out.out == ""
+    assert "can't divide by zero" in out.err
