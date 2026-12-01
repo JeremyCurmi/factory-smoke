@@ -70,3 +70,21 @@ def test_cli_div_by_zero(monkeypatch, capsys, zero):
     out = capsys.readouterr()
     assert out.out == ""
     assert "can't divide by zero" in out.err
+
+
+def test_public_functions_have_one_line_docstrings():
+    public = [name for name, value in vars(calc).items()
+              if callable(value) and getattr(value, "__module__", None) == "calc" and not name.startswith("_")]
+    assert {"add", "subtract", "multiply", "divide", "main"} <= set(public)
+    for name in public:
+        doc = getattr(calc, name).__doc__
+        assert doc and doc.strip() and "\n" not in doc.strip(), name
+
+
+def test_cli_without_arguments_prints_usage(monkeypatch, capsys):
+    assert run_cli(monkeypatch) == 2
+    out = capsys.readouterr()
+    assert out.out == ""
+    usage = out.err.splitlines()[0]
+    assert usage.startswith("usage: calc")
+    assert all(command in usage for command in ("mul", "div"))
