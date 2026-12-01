@@ -4,24 +4,29 @@ import argparse
 
 
 def add(a: float, b: float) -> float:
+    """Return the sum of a and b."""
     return a + b
 
 
 def subtract(a: float, b: float) -> float:
+    """Return a minus b."""
     return a - b
 
 
 def multiply(a: float, b: float) -> float:
+    """Return the product of a and b."""
     return a * b
 
 
 def divide(a: float, b: float) -> float:
+    """Return a divided by b; raise ValueError when b is zero."""
     if b == 0:
         raise ValueError("can't divide by zero")
     return a / b
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run the calc command line on argv and return its exit code."""
     parser = argparse.ArgumentParser(prog="calc")
     commands = parser.add_subparsers(dest="command", required=True)
     mul = commands.add_parser("mul", help="multiply two numbers")
