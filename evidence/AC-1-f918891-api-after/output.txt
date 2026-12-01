@@ -1,0 +1,4 @@
+$ /tmp/factory/venv/bin/python -c import calc; r = calc.divide(10, 4); print(r); assert r == 2.5
+2.5
+
+exit 0

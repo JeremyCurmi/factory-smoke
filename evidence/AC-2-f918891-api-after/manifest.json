@@ -1,0 +1,29 @@
+{
+ "ac": "AC-2",
+ "kind": "cli",
+ "platform": "api",
+ "label": "after",
+ "commit": "f918891a38545fa586696a7ca9a1e19988b91ba2",
+ "dirty": false,
+ "verdict": "pass",
+ "files": [
+  "command.txt",
+  "output.txt",
+  "pytest.txt"
+ ],
+ "env": "local",
+ "command": [
+  "/tmp/factory/venv/bin/python",
+  "-c",
+  "\nimport calc\ntry:\n    calc.divide(1, 0)\nexcept ValueError as e:\n    print(type(e).__name__ + \":\", e)\n    assert \"divide by zero\" in str(e) and e.__context__ is None\nelse:\n    raise SystemExit(\"no error raised\")"
+ ],
+ "exit": 0,
+ "services": [
+  {
+   "repo": "JeremyCurmi/factory-smoke",
+   "ref": "factory/JER-317",
+   "sha": "f918891a38545fa586696a7ca9a1e19988b91ba2",
+   "via": "src"
+  }
+ ]
+}

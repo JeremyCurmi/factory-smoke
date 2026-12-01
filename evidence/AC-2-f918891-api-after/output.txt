@@ -1,0 +1,12 @@
+$ /tmp/factory/venv/bin/python -c 
+import calc
+try:
+    calc.divide(1, 0)
+except ValueError as e:
+    print(type(e).__name__ + ":", e)
+    assert "divide by zero" in str(e) and e.__context__ is None
+else:
+    raise SystemExit("no error raised")
+ValueError: can't divide by zero
+
+exit 0

@@ -1,0 +1,4 @@
+$ python -m pytest -q -p no:cacheprovider tests/test_calc.py::test_divide
+.                                                                        [100%]
+1 passed in 0.01s
+exit 0

@@ -1,0 +1,29 @@
+{
+ "ac": "AC-1",
+ "kind": "cli",
+ "platform": "api",
+ "label": "after",
+ "commit": "f918891a38545fa586696a7ca9a1e19988b91ba2",
+ "dirty": false,
+ "verdict": "pass",
+ "files": [
+  "command.txt",
+  "output.txt",
+  "pytest.txt"
+ ],
+ "env": "local",
+ "command": [
+  "/tmp/factory/venv/bin/python",
+  "-c",
+  "import calc; r = calc.divide(10, 4); print(r); assert r == 2.5"
+ ],
+ "exit": 0,
+ "services": [
+  {
+   "repo": "JeremyCurmi/factory-smoke",
+   "ref": "factory/JER-317",
+   "sha": "f918891a38545fa586696a7ca9a1e19988b91ba2",
+   "via": "src"
+  }
+ ]
+}
