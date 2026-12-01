@@ -1,0 +1,3 @@
+usage: calc mul [-h] a b
+calc mul: error: argument b: invalid float value: 'x'
+exit 2

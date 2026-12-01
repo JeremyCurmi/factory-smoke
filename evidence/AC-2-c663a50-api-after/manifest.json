@@ -1,0 +1,23 @@
+{
+  "ac": "AC-2",
+  "kind": "cli",
+  "platform": "api",
+  "label": "after",
+  "commit": "c663a508773d36add9a11b39c6e849aaa0b23cf4",
+  "dirty": false,
+  "verdict": "pass",
+  "files": [
+    "command.txt",
+    "output.txt"
+  ],
+  "env": "local",
+  "services": [
+    {
+      "repo": "JeremyCurmi/factory-smoke",
+      "ref": "factory/JER-315",
+      "sha": "c663a508773d36add9a11b39c6e849aaa0b23cf4",
+      "via": "src"
+    }
+  ],
+  "note": "python -m calc mul 4 x names x on stderr, exit 2"
+}
