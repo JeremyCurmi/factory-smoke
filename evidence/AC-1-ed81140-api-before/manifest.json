@@ -1,0 +1,29 @@
+{
+ "ac": "AC-1",
+ "kind": "local-stack",
+ "platform": "api",
+ "label": "before",
+ "commit": "ed811402637c3facfc0e8fa8674f0ae63295c6cf",
+ "dirty": false,
+ "verdict": "pass",
+ "files": [
+  "output.txt",
+  "command.txt"
+ ],
+ "env": "local",
+ "command": [
+  "python3",
+  "-c",
+  "import calc,inspect,sys; missing=[n for n,f in inspect.getmembers(calc, inspect.isfunction) if f.__module__==\"calc\" and not n.startswith(\"_\") and not (f.__doc__ or \"\").strip()]; print(\"missing docstrings:\", missing); sys.exit(1 if missing else 0)"
+ ],
+ "exit": 1,
+ "expected_exit": 1,
+ "services": [
+  {
+   "repo": "JeremyCurmi/factory-smoke",
+   "ref": "main",
+   "sha": "ed811402637c3facfc0e8fa8674f0ae63295c6cf",
+   "via": "src"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+$ python3 -c import calc,inspect,sys; missing=[n for n,f in inspect.getmembers(calc, inspect.isfunction) if f.__module__=="calc" and not n.startswith("_") and not (f.__doc__ or "").strip()]; print("missing docstrings:", missing); sys.exit(1 if missing else 0)
+missing docstrings: ['add', 'divide', 'main', 'multiply', 'subtract']
+
+exit 1

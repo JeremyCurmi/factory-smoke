@@ -1,0 +1,29 @@
+{
+ "ac": "AC-3",
+ "kind": "local-stack",
+ "platform": "api",
+ "label": "after",
+ "commit": "d984427c4502035c583638155d7f9cd14ab5e58c",
+ "dirty": false,
+ "verdict": "pass",
+ "files": [
+  "output.txt",
+  "command.txt"
+ ],
+ "env": "local",
+ "command": [
+  "sh",
+  "-c",
+  "set -e; test \"$(python3 -m calc mul 4 3)\" = 12; test \"$(python3 -m calc div 10 4)\" = 2.5; python3 -m calc mul 4 3; python3 -m calc div 10 4; python3 -c \"import calc; [getattr(calc,n) for n in (\\\"add\\\",\\\"subtract\\\",\\\"multiply\\\",\\\"divide\\\",\\\"main\\\")]; print(\\\"names ok\\\")\""
+ ],
+ "exit": 0,
+ "expected_exit": 0,
+ "services": [
+  {
+   "repo": "JeremyCurmi/factory-smoke",
+   "ref": "factory/JER-319",
+   "sha": "d984427c4502035c583638155d7f9cd14ab5e58c",
+   "via": "src"
+  }
+ ]
+}

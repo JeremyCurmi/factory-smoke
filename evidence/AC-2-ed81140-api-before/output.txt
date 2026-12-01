@@ -1,0 +1,5 @@
+$ python3 -m calc
+usage: calc [-h] {mul,div} ...
+calc: error: the following arguments are required: command
+
+exit 2

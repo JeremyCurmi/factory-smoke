@@ -1,0 +1,9 @@
+$ python3 -c import calc,inspect,sys; fns=[(n,f) for n,f in inspect.getmembers(calc, inspect.isfunction) if f.__module__=="calc" and not n.startswith("_")]; [print(n, "|", (f.__doc__ or "").strip()) for n,f in fns]; bad=[n for n,f in fns if not (f.__doc__ or "").strip() or "\n" in f.__doc__.strip()]; print("missing or multi-line:", bad); sys.exit(1 if bad else 0)
+add | Return the sum of a and b.
+divide | Return a divided by b; raise ValueError when b is zero.
+main | Run the calc command line on argv and return its exit code.
+multiply | Return the product of a and b.
+subtract | Return a minus b.
+missing or multi-line: []
+
+exit 0
