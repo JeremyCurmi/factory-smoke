@@ -1,6 +1,7 @@
 """A tiny calculator used to smoke-test the factory."""
 
 import argparse
+import math
 
 
 def add(a: float, b: float) -> float:
@@ -18,7 +19,10 @@ def multiply(a: float, b: float) -> float:
 def divide(a: float, b: float) -> float:
     if b == 0:
         raise ValueError("can't divide by zero")
-    return a / b
+    result = a / b
+    if math.isinf(result) and math.isfinite(a):
+        raise ValueError("result is too large")
+    return result
 
 
 def main(argv: list[str] | None = None) -> int:
