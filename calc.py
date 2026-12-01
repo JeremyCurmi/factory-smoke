@@ -1,0 +1,5 @@
+"""A tiny calculator used to smoke-test the factory."""
+
+
+def add(a: float, b: float) -> float:
+    return a + b
