@@ -1,0 +1,5 @@
+$ /tmp/factory/venv-smoke/bin/python -m pytest -q -p no:cacheprovider -k test_cli_div_whole_result tests/test_calc.py
+.                                                                        [100%]
+1 passed, 15 deselected in 0.01s
+
+exit 0

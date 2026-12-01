@@ -1,0 +1,25 @@
+{
+ "ac": "AC-4",
+ "kind": "unit",
+ "platform": "api",
+ "label": "after",
+ "commit": "e2efeb3ca96bfd61f0359f14d84e8e46c874a0a8",
+ "dirty": false,
+ "verdict": "pass",
+ "files": [
+  "output.txt"
+ ],
+ "env": "test",
+ "command": [
+  "/tmp/factory/venv-smoke/bin/python",
+  "-m",
+  "pytest",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-k",
+  "test_cli_div_by_zero",
+  "tests/test_calc.py"
+ ],
+ "exit": 0
+}
