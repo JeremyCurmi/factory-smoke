@@ -1,3 +1,8 @@
+import runpy
+import sys
+
+import pytest
+
 import calc
 
 
@@ -19,3 +24,20 @@ def test_multiply():
 
 def test_multiply_negative():
     assert calc.multiply(-2, 3) == -6
+
+
+def run_cli(monkeypatch, *args):
+    monkeypatch.setattr(sys, "argv", ["calc", *args])
+    with pytest.raises(SystemExit) as exit:
+        runpy.run_module("calc", run_name="__main__")
+    return exit.value.code
+
+
+def test_cli_mul(monkeypatch, capsys):
+    assert run_cli(monkeypatch, "mul", "4", "3") == 0
+    assert capsys.readouterr().out == "12\n"
+
+
+def test_cli_mul_rejects_a_non_number(monkeypatch, capsys):
+    assert run_cli(monkeypatch, "mul", "4", "x") == 2
+    assert "'x'" in capsys.readouterr().err
