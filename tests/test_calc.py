@@ -37,6 +37,16 @@ def test_divide_by_zero(zero):
     assert error.value.__context__ is None
 
 
+@pytest.mark.parametrize("a", [1e308, -1e308])
+def test_divide_overflow(a):
+    with pytest.raises(ValueError, match="result is too large"):
+        calc.divide(a, 1e-308)
+
+
+def test_divide_infinite_input_is_not_overflow():
+    assert calc.divide(float("inf"), 2) == float("inf")
+
+
 def run_cli(monkeypatch, *args):
     monkeypatch.setattr(sys, "argv", ["calc", *args])
     with pytest.raises(SystemExit) as exit:
@@ -62,6 +72,13 @@ def test_cli_div(monkeypatch, capsys):
 def test_cli_div_whole_result(monkeypatch, capsys):
     assert run_cli(monkeypatch, "div", "10", "2") == 0
     assert capsys.readouterr().out == "5\n"
+
+
+def test_cli_div_overflow(monkeypatch, capsys):
+    assert run_cli(monkeypatch, "div", "1e308", "1e-308") == 2
+    out = capsys.readouterr()
+    assert out.out == ""
+    assert "result is too large" in out.err
 
 
 @pytest.mark.parametrize("zero", ["0", "0.0", "-0"])
