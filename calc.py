@@ -15,6 +15,10 @@ def multiply(a: float, b: float) -> float:
     return a * b
 
 
+def divide(a: float, b: float) -> float:
+    return a / b
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="calc")
     commands = parser.add_subparsers(dest="command", required=True)

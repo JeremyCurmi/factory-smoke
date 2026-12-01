@@ -26,6 +26,10 @@ def test_multiply_negative():
     assert calc.multiply(-2, 3) == -6
 
 
+def test_divide():
+    assert calc.divide(10, 4) == 2.5
+
+
 def run_cli(monkeypatch, *args):
     monkeypatch.setattr(sys, "argv", ["calc", *args])
     with pytest.raises(SystemExit) as exit:
