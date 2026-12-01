@@ -1,0 +1,1 @@
+python3 -c 'import calc; print(calc.multiply(4, 3))'

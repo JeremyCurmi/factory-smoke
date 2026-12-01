@@ -1,0 +1,22 @@
+{
+  "ac": "AC-2",
+  "kind": "cli",
+  "platform": "api",
+  "label": "after",
+  "commit": "b467495622b516373fdbf2bc11031d7e046ad549",
+  "dirty": false,
+  "verdict": "pass",
+  "files": [
+    "command.txt",
+    "output.txt"
+  ],
+  "env": "local",
+  "services": [
+    {
+      "repo": "JeremyCurmi/factory-smoke",
+      "ref": "factory/JER-314",
+      "sha": "b467495622b516373fdbf2bc11031d7e046ad549",
+      "via": "src"
+    }
+  ]
+}
