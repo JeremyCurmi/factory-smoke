@@ -1,0 +1,7 @@
+$ python -m pytest -q -p no:cacheprovider tests/test_calc.py::test_subtract_below_zero
+.                                                                        [100%]
+1 passed in 0.00s
+exit=0
+$ python -c 'import calc; print(calc.subtract(3, 5))'
+-2
+exit=0
