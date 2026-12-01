@@ -1,0 +1,4 @@
+$ python3 -m calc div 10 4
+2.5
+
+exit 0

@@ -1,0 +1,32 @@
+{
+ "ac": "AC-1",
+ "kind": "local-stack",
+ "platform": "api",
+ "label": "before",
+ "commit": "ed811402637c3facfc0e8fa8674f0ae63295c6cf",
+ "dirty": false,
+ "verdict": "fail",
+ "files": [
+  "output.txt",
+  "command.txt"
+ ],
+ "env": "local",
+ "command": [
+  "python3",
+  "-m",
+  "calc",
+  "div",
+  "1e308",
+  "1e-308"
+ ],
+ "exit": 0,
+ "expected_exit": 2,
+ "services": [
+  {
+   "repo": "JeremyCurmi/factory-smoke",
+   "ref": "main",
+   "sha": "ed811402637c3facfc0e8fa8674f0ae63295c6cf",
+   "via": "src"
+  }
+ ]
+}

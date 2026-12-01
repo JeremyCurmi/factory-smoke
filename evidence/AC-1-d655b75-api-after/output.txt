@@ -1,0 +1,5 @@
+$ python3 -m calc div 1e308 1e-308
+usage: calc [-h] {mul,div} ...
+calc: error: result is too large
+
+exit 2
