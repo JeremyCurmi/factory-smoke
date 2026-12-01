@@ -27,8 +27,15 @@ def main(argv: list[str] | None = None) -> int:
     mul = commands.add_parser("mul", help="multiply two numbers")
     mul.add_argument("a", type=float)
     mul.add_argument("b", type=float)
+    div = commands.add_parser("div", help="divide two numbers")
+    div.add_argument("a", type=float)
+    div.add_argument("b", type=float)
     args = parser.parse_args(argv)
-    result = multiply(args.a, args.b)
+    operation = {"mul": multiply, "div": divide}[args.command]
+    try:
+        result = operation(args.a, args.b)
+    except ValueError as error:
+        parser.error(str(error))
     print(int(result) if result.is_integer() else result)
     return 0
 
