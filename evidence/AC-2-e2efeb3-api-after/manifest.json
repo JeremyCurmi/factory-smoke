@@ -1,0 +1,28 @@
+{
+ "ac": "AC-2",
+ "kind": "local-stack",
+ "platform": "api",
+ "label": "after",
+ "commit": "e2efeb3ca96bfd61f0359f14d84e8e46c874a0a8",
+ "dirty": false,
+ "verdict": "pass",
+ "files": [
+  "command.txt",
+  "output.txt"
+ ],
+ "env": "local",
+ "command": [
+  "bash",
+  "-c",
+  "out=$(python3 -m calc div 1 0 2>&1); code=$?; echo \"$out\"; echo \"calc exit $code\"; grep -q \"can.t divide by zero\" <<<\"$out\" && [ $code -eq 2 ]"
+ ],
+ "exit": 0,
+ "services": [
+  {
+   "repo": "JeremyCurmi/factory-smoke",
+   "ref": "factory/JER-318",
+   "sha": "e2efeb3ca96bfd61f0359f14d84e8e46c874a0a8",
+   "via": "src"
+  }
+ ]
+}

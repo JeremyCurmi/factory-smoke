@@ -1,0 +1,6 @@
+$ bash -c out=$(python3 -m calc div 1 0 2>&1); code=$?; echo "$out"; echo "calc exit $code"; grep -q "can.t divide by zero" <<<"$out" && [ $code -eq 2 ]
+usage: calc [-h] {mul,div} ...
+calc: error: can't divide by zero
+calc exit 2
+
+exit 0

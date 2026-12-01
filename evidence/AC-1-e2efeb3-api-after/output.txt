@@ -1,0 +1,5 @@
+$ bash -c out=$(python3 -m calc div 10 4 2>&1); code=$?; echo "$out"; echo "calc exit $code"; [ "$out" = "2.5" ] && [ $code -eq 0 ]
+2.5
+calc exit 0
+
+exit 0
