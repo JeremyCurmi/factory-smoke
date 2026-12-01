@@ -30,6 +30,13 @@ def test_divide():
     assert calc.divide(10, 4) == 2.5
 
 
+@pytest.mark.parametrize("zero", [0, 0.0, -0.0])
+def test_divide_by_zero(zero):
+    with pytest.raises(ValueError, match="can't divide by zero") as error:
+        calc.divide(1, zero)
+    assert error.value.__context__ is None
+
+
 def run_cli(monkeypatch, *args):
     monkeypatch.setattr(sys, "argv", ["calc", *args])
     with pytest.raises(SystemExit) as exit:
