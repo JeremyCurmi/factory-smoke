@@ -1,0 +1,1 @@
+bash -c out=$(python3 calc.py mod -7 3); py=$(python3 -c "print(-7 % 3)"); echo "stdout: $out, python -7 % 3: $py"; test "$out" = 2 && test "$out" = "$py"

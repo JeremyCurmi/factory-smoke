@@ -1,0 +1,27 @@
+{
+ "ac": "AC-4",
+ "kind": "unit",
+ "platform": "api",
+ "label": "after",
+ "commit": "8cefaa623ce1273eae8cae5571acbee0acf8a69e",
+ "dirty": false,
+ "verdict": "pass",
+ "files": [
+  "command.txt",
+  "output.txt"
+ ],
+ "env": "test",
+ "command": [
+  "/tmp/factory-JER-326-venv/bin/python",
+  "-m",
+  "pytest",
+  "-v",
+  "-p",
+  "no:cacheprovider",
+  "tests/test_calc.py",
+  "-k",
+  "mod_by_zero"
+ ],
+ "exit": 0,
+ "expected_exit": 0
+}

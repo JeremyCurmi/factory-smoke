@@ -1,0 +1,15 @@
+$ /tmp/factory-JER-326-venv/bin/python -m pytest -v -p no:cacheprovider tests/test_calc.py -k mod_by_zero
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /tmp/factory-JER-326-venv/bin/python
+rootdir: /tmp/factory/factory-smoke/.worktrees/factory-JER-326
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collecting ... collected 31 items / 28 deselected / 3 selected
+
+tests/test_calc.py::test_cli_mod_by_zero[0] PASSED                       [ 33%]
+tests/test_calc.py::test_cli_mod_by_zero[0.0] PASSED                     [ 66%]
+tests/test_calc.py::test_cli_mod_by_zero[-0] PASSED                      [100%]
+
+======================= 3 passed, 28 deselected in 0.05s =======================
+
+exit 0
