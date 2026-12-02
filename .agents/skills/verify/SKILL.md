@@ -15,7 +15,7 @@ factory-smoke is one Python module, `calc.py`, with no services, no database and
 | Local stack | yes, as a CLI call | The "stack" is the module itself at the head: `python -c 'import calc; print(calc.<fn>(...))'` from the repo root. No services boot. |
 | Integration, Browser UI, Mobile UI, e2e, Eval | no | Nothing here to run them against. |
 
-The gate's checks are `.factory/checks.sh`: ruff, then pytest, the same as CI's required `test` job.
+The gate's checks are `.agents/checks.sh`: ruff, then pytest, the same as CI's required `test` job.
 
 ## Evidence
 
