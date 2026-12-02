@@ -1,0 +1,13 @@
+$ /tmp/factory-JER-330-venv/bin/python -m pytest -v -p no:cacheprovider tests/test_calc.py::test_cli_help_describes_every_command
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /tmp/factory-JER-330-venv/bin/python
+rootdir: /tmp/factory/factory-smoke/.worktrees/factory-JER-330
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collecting ... collected 1 item
+
+tests/test_calc.py::test_cli_help_describes_every_command PASSED                                                                                                                                 [100%]
+
+============================== 1 passed in 0.04s ===============================
+
+exit 0

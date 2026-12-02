@@ -1,0 +1,1 @@
+/tmp/factory-JER-330-venv/bin/python -m pytest -v -p no:cacheprovider tests/test_calc.py::test_cli_help_describes_every_command

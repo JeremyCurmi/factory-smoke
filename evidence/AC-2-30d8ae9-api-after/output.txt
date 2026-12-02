@@ -1,0 +1,14 @@
+$ python3 calc.py --help
+usage: calc [-h] {mul,div,pow,mod} ...
+
+positional arguments:
+  {mul,div,pow,mod}
+    mul              multiply two numbers
+    div              divide two numbers
+    pow              raise a number to a power
+    mod              remainder of dividing two numbers
+
+options:
+  -h, --help         show this help message and exit
+
+exit 0
