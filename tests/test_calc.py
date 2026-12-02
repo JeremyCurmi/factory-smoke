@@ -152,6 +152,18 @@ def test_cli_without_arguments_prints_usage(monkeypatch, capsys):
     assert all(command in usage for command in ("mul", "div", "pow", "mod"))
 
 
+def test_cli_help_describes_every_command(monkeypatch, capsys):
+    assert run_cli(monkeypatch, "--help") == 0
+    out = capsys.readouterr()
+    assert out.err == ""
+    commands = out.out.splitlines()[0].split("{")[1].split("}")[0].split(",")
+    assert {"mul", "div", "pow", "mod"} <= set(commands)
+    lines = out.out.splitlines()
+    for command in commands:
+        described = [line.split(None, 1) for line in lines if line.split(None, 1)[:1] == [command]]
+        assert len(described) == 1 and len(described[0]) == 2 and described[0][1].strip(), command
+
+
 def test_modulo_follows_python_sign_rule():
     assert calc.modulo(7, 3) == 1
     assert calc.modulo(-7, 3) == 2
