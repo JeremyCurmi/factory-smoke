@@ -153,6 +153,7 @@ def test_cli_without_arguments_prints_usage(monkeypatch, capsys):
 
 
 def test_cli_help_describes_every_command(monkeypatch, capsys):
+    monkeypatch.setenv("COLUMNS", "200")
     assert run_cli(monkeypatch, "--help") == 0
     out = capsys.readouterr()
     assert out.err == ""
