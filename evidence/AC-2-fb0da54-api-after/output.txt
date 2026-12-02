@@ -1,0 +1,6 @@
+$ bash -c err=$(python3 calc.py mod 7 0 2>&1 >/dev/null); code=$?; echo "stderr: $err"; echo "exit $code"; test $code -ne 0 && grep -qF "can't divide by zero" <<<"$err"
+stderr: usage: calc [-h] {mul,div,pow,mod} ...
+calc: error: can't divide by zero
+exit 2
+
+exit 0

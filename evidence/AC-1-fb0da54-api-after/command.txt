@@ -1,0 +1,1 @@
+bash -c out=$(python3 calc.py mod 7 3); echo "stdout: $out"; test "$out" = 1

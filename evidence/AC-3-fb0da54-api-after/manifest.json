@@ -1,0 +1,29 @@
+{
+ "ac": "AC-3",
+ "kind": "cli",
+ "platform": "api",
+ "label": "after",
+ "commit": "fb0da545c3b0a714aebaea87965a0df0bc5a5086",
+ "dirty": false,
+ "verdict": "pass",
+ "files": [
+  "command.txt",
+  "output.txt"
+ ],
+ "env": "local",
+ "command": [
+  "bash",
+  "-c",
+  "out=$(python3 calc.py mod -7 3); py=$(python3 -c \"print(-7 % 3)\"); echo \"stdout: $out, python -7 % 3: $py\"; test \"$out\" = 2 && test \"$out\" = \"$py\""
+ ],
+ "exit": 0,
+ "expected_exit": 0,
+ "services": [
+  {
+   "repo": "JeremyCurmi/factory-smoke",
+   "ref": "factory/JER-326",
+   "sha": "fb0da545c3b0a714aebaea87965a0df0bc5a5086",
+   "via": "src"
+  }
+ ]
+}
