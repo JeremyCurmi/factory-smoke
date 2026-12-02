@@ -41,6 +41,13 @@ def power(a: float, b: float) -> float:
         raise ValueError("result is not a real number") from None
 
 
+def modulo(a: float, b: float) -> float:
+    """Return the remainder of a divided by b, signed like b; raise ValueError when b is zero."""
+    if b == 0:
+        raise ValueError("can't divide by zero")
+    return a % b
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the calc command line on argv and return its exit code."""
     parser = argparse.ArgumentParser(prog="calc")
@@ -54,8 +61,11 @@ def main(argv: list[str] | None = None) -> int:
     pow_ = commands.add_parser("pow", help="raise a number to a power")
     pow_.add_argument("a", type=float)
     pow_.add_argument("b", type=float)
+    mod = commands.add_parser("mod", help="remainder of dividing two numbers")
+    mod.add_argument("a", type=float)
+    mod.add_argument("b", type=float)
     args = parser.parse_args(argv)
-    operation = {"mul": multiply, "div": divide, "pow": power}[args.command]
+    operation = {"mul": multiply, "div": divide, "pow": power, "mod": modulo}[args.command]
     try:
         result = operation(args.a, args.b)
     except ValueError as error:
