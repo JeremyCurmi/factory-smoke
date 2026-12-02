@@ -1,0 +1,1 @@
+bash -c out=$(python3 calc.py pow 10 400 2>&1); rc=$?; echo "$out"; echo "exit=$rc"; [ $rc -ne 0 ] && grep -q "result is too large" <<<"$out" && ! grep -q Traceback <<<"$out"

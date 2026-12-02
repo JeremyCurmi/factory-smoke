@@ -1,0 +1,29 @@
+{
+ "ac": "AC-1",
+ "kind": "cli",
+ "platform": "api",
+ "label": "after",
+ "commit": "ccb7f7f0109b2df2bb09edba4959e24a7e818f40",
+ "dirty": false,
+ "verdict": "pass",
+ "files": [
+  "command.txt",
+  "output.txt"
+ ],
+ "env": "local",
+ "command": [
+  "bash",
+  "-c",
+  "out=$(python3 calc.py pow 2 10); rc=$?; echo \"$out\"; echo \"exit=$rc\"; [ $rc -eq 0 ] && [ \"$out\" = 1024 ]"
+ ],
+ "exit": 0,
+ "expected_exit": 0,
+ "services": [
+  {
+   "repo": "JeremyCurmi/factory-smoke",
+   "ref": "factory/JER-331",
+   "sha": "ccb7f7f0109b2df2bb09edba4959e24a7e818f40",
+   "via": "src"
+  }
+ ]
+}

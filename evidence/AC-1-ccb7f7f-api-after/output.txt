@@ -1,0 +1,5 @@
+$ bash -c out=$(python3 calc.py pow 2 10); rc=$?; echo "$out"; echo "exit=$rc"; [ $rc -eq 0 ] && [ "$out" = 1024 ]
+1024
+exit=0
+
+exit 0

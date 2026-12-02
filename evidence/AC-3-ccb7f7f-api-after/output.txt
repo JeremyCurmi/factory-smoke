@@ -1,0 +1,6 @@
+$ bash -c out=$(python3 calc.py pow 0 -1 2>&1); rc=$?; echo "$out"; echo "exit=$rc"; [ $rc -ne 0 ] && grep -q "can't divide by zero" <<<"$out" && ! grep -q Traceback <<<"$out"
+usage: calc [-h] {mul,div,pow} ...
+calc: error: can't divide by zero
+exit=2
+
+exit 0

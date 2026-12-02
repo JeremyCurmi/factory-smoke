@@ -1,0 +1,6 @@
+$ bash -c out=$(python3 calc.py pow -8 0.5 2>&1); rc=$?; echo "$out"; echo "exit=$rc"; [ $rc -ne 0 ] && grep -q "result is not a real number" <<<"$out" && ! grep -q Traceback <<<"$out"
+usage: calc [-h] {mul,div,pow} ...
+calc: error: result is not a real number
+exit=2
+
+exit 0
