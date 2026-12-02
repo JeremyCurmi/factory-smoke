@@ -105,3 +105,34 @@ def test_cli_without_arguments_prints_usage(monkeypatch, capsys):
     usage = out.err.splitlines()[0]
     assert usage.startswith("usage: calc")
     assert all(command in usage for command in ("mul", "div"))
+
+
+def test_modulo_follows_python_sign_rule():
+    assert calc.modulo(7, 3) == 1
+    assert calc.modulo(-7, 3) == 2
+    assert calc.modulo(7.5, 2) == 1.5
+
+
+@pytest.mark.parametrize("zero", [0, 0.0, -0.0])
+def test_modulo_by_zero(zero):
+    with pytest.raises(ValueError, match="can't divide by zero") as error:
+        calc.modulo(7, zero)
+    assert error.value.__context__ is None
+
+
+def test_cli_mod(monkeypatch, capsys):
+    assert run_cli(monkeypatch, "mod", "7", "3") == 0
+    assert capsys.readouterr().out == "1\n"
+
+
+def test_cli_mod_negative(monkeypatch, capsys):
+    assert run_cli(monkeypatch, "mod", "-7", "3") == 0
+    assert capsys.readouterr().out == "2\n"
+
+
+@pytest.mark.parametrize("zero", ["0", "0.0", "-0"])
+def test_cli_mod_by_zero(monkeypatch, capsys, zero):
+    assert run_cli(monkeypatch, "mod", "7", zero) == 2
+    out = capsys.readouterr()
+    assert out.out == ""
+    assert "can't divide by zero" in out.err

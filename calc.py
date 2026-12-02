@@ -29,6 +29,13 @@ def divide(a: float, b: float) -> float:
     return result
 
 
+def modulo(a: float, b: float) -> float:
+    """Return the remainder of a divided by b, signed like b; raise ValueError when b is zero."""
+    if b == 0:
+        raise ValueError("can't divide by zero")
+    return a % b
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the calc command line on argv and return its exit code."""
     parser = argparse.ArgumentParser(prog="calc")
@@ -39,8 +46,11 @@ def main(argv: list[str] | None = None) -> int:
     div = commands.add_parser("div", help="divide two numbers")
     div.add_argument("a", type=float)
     div.add_argument("b", type=float)
+    mod = commands.add_parser("mod", help="remainder of dividing two numbers")
+    mod.add_argument("a", type=float)
+    mod.add_argument("b", type=float)
     args = parser.parse_args(argv)
-    operation = {"mul": multiply, "div": divide}[args.command]
+    operation = {"mul": multiply, "div": divide, "mod": modulo}[args.command]
     try:
         result = operation(args.a, args.b)
     except ValueError as error:
