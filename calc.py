@@ -29,6 +29,18 @@ def divide(a: float, b: float) -> float:
     return result
 
 
+def power(a: float, b: float) -> float:
+    """Return a raised to the power b; raise ValueError when that has no finite real result."""
+    if a == 0 and b < 0:
+        raise ValueError("can't divide by zero")
+    try:
+        return math.pow(a, b)
+    except OverflowError:
+        raise ValueError("result is too large") from None
+    except ValueError:
+        raise ValueError("result is not a real number") from None
+
+
 def modulo(a: float, b: float) -> float:
     """Return the remainder of a divided by b, signed like b; raise ValueError when b is zero."""
     if b == 0:
@@ -46,11 +58,14 @@ def main(argv: list[str] | None = None) -> int:
     div = commands.add_parser("div", help="divide two numbers")
     div.add_argument("a", type=float)
     div.add_argument("b", type=float)
+    pow_ = commands.add_parser("pow", help="raise a number to a power")
+    pow_.add_argument("a", type=float)
+    pow_.add_argument("b", type=float)
     mod = commands.add_parser("mod", help="remainder of dividing two numbers")
     mod.add_argument("a", type=float)
     mod.add_argument("b", type=float)
     args = parser.parse_args(argv)
-    operation = {"mul": multiply, "div": divide, "mod": modulo}[args.command]
+    operation = {"mul": multiply, "div": divide, "pow": power, "mod": modulo}[args.command]
     try:
         result = operation(args.a, args.b)
     except ValueError as error:

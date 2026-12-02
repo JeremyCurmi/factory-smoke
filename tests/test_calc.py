@@ -47,6 +47,33 @@ def test_divide_infinite_input_is_not_overflow():
     assert calc.divide(float("inf"), 2) == float("inf")
 
 
+def test_power():
+    assert calc.power(2, 10) == 1024
+
+
+def test_power_overflow():
+    with pytest.raises(ValueError, match="result is too large") as error:
+        calc.power(10, 400)
+    assert error.value.__suppress_context__
+
+
+@pytest.mark.parametrize("zero", [0, 0.0, -0.0])
+def test_power_zero_to_negative(zero):
+    with pytest.raises(ValueError, match="can't divide by zero") as error:
+        calc.power(zero, -1)
+    assert error.value.__context__ is None
+
+
+def test_power_not_real():
+    with pytest.raises(ValueError, match="result is not a real number") as error:
+        calc.power(-8, 0.5)
+    assert error.value.__suppress_context__
+
+
+def test_power_infinite_input_is_not_overflow():
+    assert calc.power(float("inf"), 2) == float("inf")
+
+
 def run_cli(monkeypatch, *args):
     monkeypatch.setattr(sys, "argv", ["calc", *args])
     with pytest.raises(SystemExit) as exit:
@@ -89,10 +116,28 @@ def test_cli_div_by_zero(monkeypatch, capsys, zero):
     assert "can't divide by zero" in out.err
 
 
+def test_cli_pow(monkeypatch, capsys):
+    assert run_cli(monkeypatch, "pow", "2", "10") == 0
+    assert capsys.readouterr().out == "1024\n"
+
+
+@pytest.mark.parametrize(("a", "b", "message"), [
+    ("10", "400", "result is too large"),
+    ("0", "-1", "can't divide by zero"),
+    ("-8", "0.5", "result is not a real number"),
+])
+def test_cli_pow_errors(monkeypatch, capsys, a, b, message):
+    assert run_cli(monkeypatch, "pow", a, b) == 2
+    out = capsys.readouterr()
+    assert out.out == ""
+    assert message in out.err
+    assert "Traceback" not in out.err
+
+
 def test_public_functions_have_one_line_docstrings():
     public = [name for name, value in vars(calc).items()
               if callable(value) and getattr(value, "__module__", None) == "calc" and not name.startswith("_")]
-    assert {"add", "subtract", "multiply", "divide", "main"} <= set(public)
+    assert {"add", "subtract", "multiply", "divide", "power", "main"} <= set(public)
     for name in public:
         doc = getattr(calc, name).__doc__
         assert doc and doc.strip() and "\n" not in doc.strip(), name
@@ -104,7 +149,7 @@ def test_cli_without_arguments_prints_usage(monkeypatch, capsys):
     assert out.out == ""
     usage = out.err.splitlines()[0]
     assert usage.startswith("usage: calc")
-    assert all(command in usage for command in ("mul", "div"))
+    assert all(command in usage for command in ("mul", "div", "pow", "mod"))
 
 
 def test_modulo_follows_python_sign_rule():
